@@ -1,0 +1,90 @@
+.lineup {
+    color: #fff;
+    text-align: center;
+}
+
+.concert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    justify-content: center;
+}
+/* Kart tıklanabilir görünsün */
+.concert-card.clickable {
+    cursor: pointer;
+}
+
+.concert-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px; /* içerik biraz daraltıldı */
+    width: 190px; /* 📌 küçültüldü (önce 250px’ti) */
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.concert-card:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+
+.concert-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.concert-card h3 {
+    margin: 10px 0 5px;
+}
+
+.concert-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #ddd;
+}
+/* İçerik footer’ın altında kalmasın diye alttan boşluk ver */
+.lineup {
+    padding-bottom: 88px; /* footer yüksekliği + biraz boşluk */
+}
+
+/* Sabit alt bar */
+.pager-footer {
+    margin: 32px auto 0;       /* üstten biraz boşluk ekledik */
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 10px;
+    background: rgba(30, 64, 175, 0.55);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+
+/* Buton ve yazı stilleri */
+.pager-btn {
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: #fff;
+    background: rgba(255,255,255,0.18);
+    cursor: pointer;
+}
+.pager-btn:disabled {
+    opacity: .5;
+    cursor: pointer;
+}
+.pager-info {
+    color: #fff;
+    font-weight: 600;
+}

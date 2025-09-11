@@ -1,6 +1,7 @@
 package com.handedereli.concert_app.config;
 
 import com.handedereli.concert_app.entities.User;
+import com.handedereli.concert_app.exceptions.UserNotFoundException;
 import com.handedereli.concert_app.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -22,15 +23,20 @@ public class AppConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        return new UserDetailsService() {
-            @Override
-            public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-                Optional<User> optional = userRepository.findByUsername(username);
-                if (optional.isPresent()) {
-                    return optional.get();
-                }
-                return null;
+        return username -> {
+            // Önce email ile dene
+            Optional<User> userByEmail = userRepository.findByEmail(username);
+            if (userByEmail.isPresent()) {
+                return userByEmail.get();
             }
+
+            // Sonra username ile dene
+            Optional<User> userByUsername = userRepository.findByUsername(username);
+            if (userByUsername.isPresent()) {
+                return userByUsername.get();
+            }
+
+            throw new UsernameNotFoundException("User not found: " + username);
         };
     }
 

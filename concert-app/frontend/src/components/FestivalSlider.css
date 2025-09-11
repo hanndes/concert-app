@@ -1,0 +1,256 @@
+/* Slider wrapper */
+.slider-wrapper {
+    position: relative;/*default : static konumlandırılamaz(top, left çalışmaz).
+    relative : Normal yerine göre kaydırılabilir + içindeki absolute çocuklar ona göre hizalanır. ✅
+    */
+    height :100%;
+    width: 100%;
+    overflow: hidden; /*default : visible taşan içerik için*/
+}
+
+/* Ortadaki içerik kutusu (mutlaka ortada) */
+.slider-content {
+    position: absolute;
+    left: 50%; /*Kutu ekranın ortasına gelir ama kutunun sol üst köşesi*/
+    top: 50%;/* ortada olur.*/
+
+    transform: translate(-50%, -50%); /*Kutu, kendi boyunun %50'si kadar sola ve yukarı kaydırılır. */
+    z-index: 1;/* position: absoluate relative fixed sticky ise çalışır küçük sayı arkada kalır büyük sayı öne gelir*/
+    width: 100%; /*Bulunduğu ebeveynin (üst div’in) genişliğini %100 kaplamasını sağlar.*/
+    max-width: 800px; /*Ekran küçükse genişleyeyim, ama ekran büyükse 800px’i geçmeyeyim.*/
+
+    /* Alt alta ve aralıklı: başlık → tarih → buton */
+    display: flex; /*floatlı kutuda flow-root*/
+    flex-direction:column;/* display: flex kullanılan (child) elementlerin hizalanma şeklini belirler*/
+    align-items: center; /* display: flex kullanılan Ben çocuklarımı dikeyde nereye koyacağım? */
+    gap: 14px; /**/
+
+    color: white;
+    text-align: center; /*Metinleri yatayda ortalar.*/
+
+    background: none;
+    backdrop-filter: none; /* (yeni özellik ) blur(10px) kullanılır*/
+    box-shadow: none;
+    padding: 20px; /* padding: 10px(üst) 20px(sağ) 30px(alt) 40px;
+*/
+    border-radius: 0; /*Bir kutunun köşelerini yuvarlamak için kullanılır.*/
+}
+
+/* Başlık */
+.slider-content h1 {
+    font-size: clamp(24px, 5vw, 56px);
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+/* Tarih / Yıl */
+.subtitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0.95;
+    margin: 0; /* başlıkla aradaki boşluğu gap yönetiyor */
+}
+
+/* Özel konser slide başlığı */
+.special-title {
+    font-size: clamp(28px, 6vw, 64px) !important;
+    text-shadow: 3px 3px 12px rgba(0,0,0,0.7) !important;
+    background: linear-gradient(45deg, #fff, #f0f0f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Buton */
+.join-button {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.join-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Özel konser slide butonu */
+.special-button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    font-weight: bold;
+}
+
+.special-button:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+/* Arrow buttons */
+.arrow-left,
+.arrow-right {
+    position: fixed;
+    top: 50vh;
+    transform: translateY(-50%);
+    z-index: 20;
+    font-size: 48px;
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.arrow-left:hover,
+.arrow-right:hover {
+    background: #5d60d6;
+    opacity: 1;
+}
+
+.arrow-left span,
+.arrow-right span {
+    display: inline-block;
+    transform: translateY(-2px);
+}
+
+.arrow-left { left: 24px; opacity: 0.7; }
+.arrow-right { right: 24px; opacity: 0.7; }
+
+/* Promo card */
+.promo-card {
+    margin: 18px auto 20px;
+    align-items: center;
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 40px;
+    border-radius: 16px;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-top: 30px;
+    max-width: 500px;
+}
+
+.promo-card__icon {
+    width: 350px;
+    height: 350px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.promo-card__text {
+    font-size: 1.4rem;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+.promo-card__link {
+    display: block;
+    margin-top: 12px;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: underline;
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Arka plan foto + overlay */
+.concert-wrapper {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    z-index: 1;
+}
+
+.concert-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.concert-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+}
+
+/* Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 20;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: scale(1.2);
+}
+
+.dot.active {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .arrow-left, .arrow-right {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+    }
+
+    .arrow-left { left: 12px; }
+    .arrow-right { right: 12px; }
+
+    .special-title {
+        font-size: clamp(20px, 5vw, 48px) !important;
+    }
+
+    .promo-card__icon {
+        width: 250px;
+        height: 250px;
+    }
+}

@@ -1,0 +1,91 @@
+.ticket-box {
+    background-color: rgba(48, 50, 140, 0.5); /* Daha koyu mor ve %50 opaklık */
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    margin: 30px auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+.ticket-box img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.details {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+.total-price {
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.quantity-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+.quantity-selector button {
+    background-color: #494ba3;
+    color: white;
+    padding: 4px 10px;         /* Daha küçük iç boşluk */
+    font-size: 14px;           /* Yazı boyutu küçültüldü */
+    border-radius: 5px;        /* Hafif yuvarlak kenarlar */
+    width: 32px;
+    height: 32px;              /* Sabit yükseklik */
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 0 130px; /* ← butonlar arasına boşluk */
+}
+.quantity-selector span {
+    margin: 0 10px;
+    font-size: 18px;
+}
+.payment-options {
+    text-align: left;
+    margin-bottom: 20px;
+}
+.payment-options label {
+    display: block;
+    margin-bottom: 8px;
+}
+.buy-button {
+    background-color: #30328C;
+    color: white;
+    padding: 10px 0;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.success-message {
+    margin-top: 20px;
+    color: #42f57b;
+    font-weight: bold;
+}
+.login-warning {
+    background: rgba(255, 0, 0, 0.1);
+    color: #ff4d4d;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.login-warning a {
+    color: #fff;
+    background: #30328C;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 6px;
+}

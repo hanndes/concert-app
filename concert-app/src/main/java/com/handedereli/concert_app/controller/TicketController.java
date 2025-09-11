@@ -1,6 +1,6 @@
 package com.handedereli.concert_app.controller;
 
-import com.handedereli.concert_app.dto.request.TicketRequest;
+import com.handedereli.concert_app.dto.request.TicketPurchaseRequest;
 import com.handedereli.concert_app.dto.response.TicketResponse;
 import com.handedereli.concert_app.service.TicketService;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ public class TicketController {
 
 
     @PatchMapping("/buy")
-    public ResponseEntity<TicketResponse> buyTicket(@RequestBody TicketRequest ticketRequest) {
-        return ResponseEntity.ok(ticketService.buyTicket(ticketRequest));
+    public ResponseEntity<TicketResponse> buyTicket(@RequestBody TicketPurchaseRequest ticketPurchaseRequest) {
+        return ResponseEntity.ok(ticketService.buyTicket(ticketPurchaseRequest));
     }
 }

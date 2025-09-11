@@ -1,0 +1,57 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box { /*henüz kayıt olmadın mı*/
+    background: rgba(255, 255, 255, 0.15); /* yarı saydam beyaz */
+    backdrop-filter: blur(12px);            /* cam efekti */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.login-box h2 { /*giriş yap*/
+    margin-bottom: 20px;
+    color: white;
+}
+
+/* ✅ input alanları da saydam */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1); /* saydam beyaz */
+    color: #fff;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #595ce2;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #595ce2;
+}
+
+.error {
+    margin-top: 10px;
+    color: #ff4d4d;
+}
