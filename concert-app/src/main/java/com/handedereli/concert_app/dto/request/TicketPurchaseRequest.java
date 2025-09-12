@@ -10,7 +10,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TicketPurchaseRequest {
-    private Long userId;
     private List<TicketItem> tickets;
 
 }

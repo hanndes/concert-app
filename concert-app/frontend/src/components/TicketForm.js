@@ -11,7 +11,7 @@ function TicketForm({ concert }) {
     const navigate = useNavigate();
 
     const handleBuy = async () => {
-        // ✅ Önce authentication kontrolü yap
+        // ✅ Auth kontrolü
         if (!token || !username) {
             alert("Lütfen önce giriş yapın.");
             navigate("/login");
@@ -29,24 +29,29 @@ function TicketForm({ concert }) {
             console.log("🔧 Concert ID:", concert.id);
             console.log("🔧 Quantity:", count);
 
-            // ✅ Bilet satın alma API çağrısı - PATCH method kullan
             const response = await fetch('http://localhost:8083/tickets/buy', {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}` // Token ile auth
+                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify({
-                    concertId: concert.id,
-                    quantity: count,
+                    tickets: [{
+                        concertId: concert.id,
+                        quantity: count
+                    }],
                     paymentMethod: payment
                 })
             });
 
             if (response.ok) {
                 const result = await response.json();
-                setMessage(`🎉 Bilet başarıyla satın alındı! Bilet ID: ${result.id || 'N/A'}`);
-                // Formu sıfırla
+
+                // ✅ Kullanıcı dostu mesaj
+                const concertName = result.concertName || concert.title || "Konser";
+                const qty = (typeof result.quantity === "number") ? result.quantity : count;
+
+                setMessage(`🎉 ${concertName} konserine ${qty} bilet alındı!`);
                 setCount(1);
             } else {
                 const error = await response.text();
@@ -77,7 +82,7 @@ function TicketForm({ concert }) {
             <div className="details">
                 📅 {concert.concertDate?.replace("T", " ").slice(0, 16)} <br />
                 💵 {concert.price} ₺ <br />
-                👥 Kalan: {concert.remaining || '—'}
+                👥 Kalan: {concert.remaining ?? '—'}
             </div>
 
             <div className="quantity-selector">

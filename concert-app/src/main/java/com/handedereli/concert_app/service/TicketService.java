@@ -2,13 +2,13 @@ package com.handedereli.concert_app.service;
 
 import com.handedereli.concert_app.dto.request.TicketPurchaseRequest;
 import com.handedereli.concert_app.dto.request.TicketItem;
-import com.handedereli.concert_app.dto.response.MultiTicketResponse;
 import com.handedereli.concert_app.dto.response.TicketResponse;
 import com.handedereli.concert_app.entities.Concert;
 import com.handedereli.concert_app.entities.Ticket;
 import com.handedereli.concert_app.entities.User;
 import com.handedereli.concert_app.exceptions.InsufficientBalanceException;
 import com.handedereli.concert_app.exceptions.NoAvailableTicketsException;
+import com.handedereli.concert_app.jwt.JwtService;
 import com.handedereli.concert_app.repository.ConcertRepository;
 import com.handedereli.concert_app.repository.TicketRepository;
 import com.handedereli.concert_app.repository.UserRepository;
@@ -27,14 +27,19 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TicketService {
-private final ConcertRepository concertRepository;
-private final TicketRepository ticketRepository;
-private final UserRepository userRepository;
+
+    private final ConcertRepository concertRepository;
+    private final TicketRepository ticketRepository;
+    private final UserRepository userRepository;
+    private final JwtService jwtService;
 
     @Transactional
-    public TicketResponse buyTicket(TicketPurchaseRequest request) {
-        User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı"));
+    public TicketResponse buyTicket(TicketPurchaseRequest request, String token) {
+        String username = jwtService.getUsernameByToken(token);
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Kullanıcı bulunamadı: " + username));
+
+        log.info("🎟️ Satın alma işlemi başlatıldı - Kullanıcı: {}", username);
 
         BigDecimal totalCost = BigDecimal.ZERO;
         List<Ticket> ticketsToAssign = new ArrayList<>();
@@ -42,17 +47,16 @@ private final UserRepository userRepository;
 
         for (TicketItem item : request.getTickets()) {
             Concert concert = concertRepository.findById(item.getConcertId())
-                    .orElseThrow(() -> new RuntimeException("Konser bulunamadı"));
+                    .orElseThrow(() -> new RuntimeException("Konser bulunamadı: ID=" + item.getConcertId()));
+
+            if (concert.getRemaining() < item.getQuantity()) {
+                throw new NoAvailableTicketsException("Yeterli bilet yok: " + concert.getTitle());
+            }
 
             List<Ticket> available = ticketRepository.findByConcertAndSoldFalse(
                     concert.getId(),
                     PageRequest.of(0, item.getQuantity())
             );
-
-            if (available.size() < item.getQuantity()) {
-                throw new NoAvailableTicketsException("Yeterli bilet yok: " + concert.getTitle());
-            }
-
 
             BigDecimal cost = concert.getPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
             totalCost = totalCost.add(cost);
@@ -69,6 +73,7 @@ private final UserRepository userRepository;
             concertRepository.save(concert);
 
             concertNames.add(concert.getTitle());
+            log.debug("🎫 {} konserinden {} adet bilet ayrıldı", concert.getTitle(), item.getQuantity());
         }
 
         if (user.getBudget().compareTo(totalCost) < 0) {
@@ -79,14 +84,13 @@ private final UserRepository userRepository;
         user.setBudget(user.getBudget().subtract(totalCost));
         userRepository.save(user);
 
-        TicketResponse response = new TicketResponse();
-        response.setConcertName(String.join(", ", concertNames));
-        response.setQuantity(ticketsToAssign.size());
-        response.setTotalPrice(totalCost);
-        response.setMessage("Satın alma başarılı");
+        log.info("✅ Satın alma tamamlandı - Toplam: {} TL, Kullanıcı: {}", totalCost, username);
 
-        return response;
+        return TicketResponse.builder()
+                .concertName(String.join(", ", concertNames))
+                .quantity(ticketsToAssign.size())
+                .totalPrice(totalCost)
+                .message("Satın alma başarılı")
+                .build();
     }
-
-
 }
